@@ -1,0 +1,58 @@
+# Local, open-source infrastructure for the Enterprise RAG app.
+# Usage: docker compose up -d
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.5
+    container_name: rag-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"   # REST API + dashboard at http://localhost:6333/dashboard
+      - "6334:6334"   # gRPC (faster bulk upserts in Sprint 2)
+    volumes:
+      # Named volume so the index survives container restarts
+      - qdrant_storage:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__ENABLE_STATIC_CONTENT: "true"
+
+  phoenix:
+    image: arizephoenix/phoenix:version-7.9.0
+    container_name: rag-phoenix
+    restart: unless-stopped
+    ports:
+      - "6006:6006"   # Phoenix UI + OTLP/HTTP trace ingest
+      - "4317:4317"   # OTLP/gRPC trace ingest
+    volumes:
+      # Phoenix keeps traces in a local SQLite file under this directory
+      - phoenix_data:/mnt/data
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+
+  # The RAG API + web UI at http://localhost:8000. Not yet built on the dev machine
+  # (no Docker there) - the tested path is scripts/serve.sh.
+  api:
+    build: .
+    container_name: rag-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      # Reuse the 10K index built on the host (embedded mode) instead of re-indexing.
+      QDRANT_PREFER_LOCAL: "true"
+      QDRANT_LOCAL_PATH: /data/qdrant
+      QDRANT_COLLECTION: enterprise_rag_10k
+      # Ollama runs on the host, where it can use the GPU.
+      OLLAMA_BASE_URL: http://host.docker.internal:11434/v1
+      PHOENIX_COLLECTOR_ENDPOINT: http://phoenix:6006
+    volumes:
+      - ${HOME}/.cache/enterprise-search-rag/qdrant_10k:/data/qdrant
+      - model_cache:/models   # embedder/reranker weights survive rebuilds
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # needed on Linux; built in on Docker Desktop
+    depends_on:
+      - phoenix
+
+volumes:
+  model_cache:
+  qdrant_storage:
+  phoenix_data:

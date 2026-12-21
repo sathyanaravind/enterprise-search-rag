@@ -1,0 +1,74 @@
+{
+  "dataset": "onyx-dot-app/EnterpriseRAG-Bench",
+  "seed": 20261218,
+  "corpus_docs": 511961,
+  "corpus_by_source": {
+    "slack": 285605,
+    "gmail": 121390,
+    "linear": 35308,
+    "google_drive": 25108,
+    "hubspot": 15017,
+    "fireflies": 10173,
+    "github": 8052,
+    "jira": 6120,
+    "confluence": 5189
+  },
+  "evidence_docs": 722,
+  "construction": "evidence = every expected_doc_id of all 500 questions; distractors = uniform reservoir sample of all other docs, shuffled once; tier N = evidence + first N - evidence distractors. Tiers are nested.",
+  "tiers": {
+    "10k": {
+      "path": "data/tiers/tier_10k.jsonl",
+      "docs": 10000,
+      "evidence_density": 0.0722,
+      "evidence_density_vs_real_corpus": 51.2,
+      "by_source": {
+        "slack": 5217,
+        "gmail": 2212,
+        "linear": 706,
+        "google_drive": 527,
+        "hubspot": 351,
+        "confluence": 312,
+        "jira": 243,
+        "fireflies": 243,
+        "github": 189
+      },
+      "sha256": "9676e699196440589d191bc81933cb463c50850177aace0b0ee34af827df3f55"
+    },
+    "25k": {
+      "path": "data/tiers/tier_25k.jsonl",
+      "docs": 25000,
+      "evidence_density": 0.0289,
+      "evidence_density_vs_real_corpus": 20.5,
+      "by_source": {
+        "slack": 13564,
+        "gmail": 5800,
+        "linear": 1755,
+        "google_drive": 1253,
+        "hubspot": 755,
+        "fireflies": 549,
+        "confluence": 468,
+        "github": 437,
+        "jira": 419
+      },
+      "sha256": "b90511e14fcc716eb752335efa69b4e46a46e141ed6adefacd6e3f3110fb4d56"
+    },
+    "50k": {
+      "path": "data/tiers/tier_50k.jsonl",
+      "docs": 50000,
+      "evidence_density": 0.0144,
+      "evidence_density_vs_real_corpus": 10.2,
+      "by_source": {
+        "slack": 27522,
+        "gmail": 11725,
+        "linear": 3514,
+        "google_drive": 2468,
+        "hubspot": 1475,
+        "fireflies": 1043,
+        "github": 835,
+        "confluence": 723,
+        "jira": 695
+      },
+      "sha256": "05b0b493edd8c08380915ec4c0fc78a43e12e4b38629bf9178934c60987df4fc"
+    }
+  }
+}

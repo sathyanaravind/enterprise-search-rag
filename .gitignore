@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/*.jsonl
+.cache/
+data/tiers/*.jsonl
+data/splits/*.jsonl
+data/runs/
+.DS_Store
+*.log

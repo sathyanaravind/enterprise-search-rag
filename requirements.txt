@@ -1,0 +1,56 @@
+# ---- Core / config ----
+python-dotenv==1.0.1
+tqdm==4.67.1
+
+# ---- Dataset loading (Sprint 1) ----
+datasets==3.2.0
+
+# ---- Vector DB + hybrid search (Sprint 2) ----
+# fastembed extra gives us the Qdrant/bm25 sparse model used for hybrid RRF
+qdrant-client[fastembed]==1.12.2
+
+# ---- Embeddings + reranker (Sprint 2/3) ----
+sentence-transformers==3.3.1
+
+# ---- Workflow (Sprint 3) ----
+langgraph==0.2.60
+langchain-core==0.3.28
+# Ollama is called through its OpenAI-compatible endpoint.
+# Must be >=2.8.0: openinference-instrumentation-openai refuses to instrument
+# older clients ("falls outside of that range, so nothing can be instrumented"),
+# which silently costs you every LLM span in Phoenix.
+openai>=2.8.0
+
+# ---- API (Sprint 5) ----
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# ---- Streamlit front end (src/ui/streamlit_app.py) ----
+# Pinned to the last Tornado-only release. From 1.57 streamlit runs on starlette, but
+# fastapi 0.115.6 requires starlette < 0.42: newer streamlit either upgrades starlette
+# under FastAPI (1.61+) or declares >=0.40 yet fails to import on 0.41 (1.57-1.60).
+streamlit==1.56.0
+starlette==0.41.3
+httpx>=0.27
+
+# ---- Observability (Sprint 5) ----
+# These must stay in step with the opentelemetry-* versions uv resolves.
+# arize-phoenix-otel 0.6.1 breaks against opentelemetry >= 1.46: register() reaches
+# for HTTPSpanExporter._headers, which newer OTel removed, and the resulting
+# TypeError/AttributeError leaves tracing silently dead.
+arize-phoenix-otel>=0.17.3
+openinference-instrumentation-langchain>=0.1.49
+openinference-instrumentation-openai>=0.1.33
+
+# NOTE: the Phoenix *server* (`arize-phoenix`) is deliberately NOT listed here.
+# It cannot co-exist with this app's dependency set: old versions pin an old
+# strawberry-graphql that breaks against the pydantic 2.x FastAPI needs, and new
+# versions ship an `arize-phoenix-evals` whose `phoenix.evals.models` module the
+# server still imports. Run the server as a container (docker-compose.yml), or
+# without Docker in its OWN virtualenv - see scripts/run_phoenix.sh.
+
+# ---- Notebook (notebooks/00_simple_rag_first_draft.ipynb) ----
+# Only needed to read/run the teaching notebook; the app itself does not import these.
+jupyterlab>=4.0
+ipykernel>=6.29
+ipywidgets>=8.1          # without this, sentence-transformers' progress bar warns and prints blank lines

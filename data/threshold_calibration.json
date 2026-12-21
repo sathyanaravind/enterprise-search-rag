@@ -1,0 +1,610 @@
+{
+  "best": {
+    "threshold": 0.474,
+    "answer_rate_on_answerable": 0.6818,
+    "refusal_accuracy": 1.0,
+    "balanced_accuracy": 0.8409
+  },
+  "scores": [
+    {
+      "question_id": "qst_0002",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": -0.29261189699172974
+    },
+    {
+      "question_id": "qst_0007",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": -0.5797877311706543
+    },
+    {
+      "question_id": "qst_0008",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 4.105669975280762
+    },
+    {
+      "question_id": "qst_0009",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 0.008399546146392822
+    },
+    {
+      "question_id": "qst_0023",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 4.727553844451904
+    },
+    {
+      "question_id": "qst_0024",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 0.915340006351471
+    },
+    {
+      "question_id": "qst_0025",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 3.9447717666625977
+    },
+    {
+      "question_id": "qst_0027",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 3.8230080604553223
+    },
+    {
+      "question_id": "qst_0040",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 3.711088180541992
+    },
+    {
+      "question_id": "qst_0041",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 2.973496437072754
+    },
+    {
+      "question_id": "qst_0051",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 0.9601508378982544
+    },
+    {
+      "question_id": "qst_0056",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 0.5927811861038208
+    },
+    {
+      "question_id": "qst_0057",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 3.4427127838134766
+    },
+    {
+      "question_id": "qst_0060",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 1.4915950298309326
+    },
+    {
+      "question_id": "qst_0072",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 1.0816059112548828
+    },
+    {
+      "question_id": "qst_0087",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 2.121861696243286
+    },
+    {
+      "question_id": "qst_0088",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 1.5262768268585205
+    },
+    {
+      "question_id": "qst_0092",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 2.001688003540039
+    },
+    {
+      "question_id": "qst_0098",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 4.084531784057617
+    },
+    {
+      "question_id": "qst_0108",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": -3.7382752895355225
+    },
+    {
+      "question_id": "qst_0109",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": -1.3957364559173584
+    },
+    {
+      "question_id": "qst_0115",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 3.343390941619873
+    },
+    {
+      "question_id": "qst_0130",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 4.839627742767334
+    },
+    {
+      "question_id": "qst_0140",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 0.08103197067975998
+    },
+    {
+      "question_id": "qst_0144",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": -2.33079195022583
+    },
+    {
+      "question_id": "qst_0151",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 5.695945739746094
+    },
+    {
+      "question_id": "qst_0152",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 3.4298512935638428
+    },
+    {
+      "question_id": "qst_0155",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 3.543884515762329
+    },
+    {
+      "question_id": "qst_0157",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 5.0019145011901855
+    },
+    {
+      "question_id": "qst_0169",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 5.0366692543029785
+    },
+    {
+      "question_id": "qst_0170",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": -1.6157610416412354
+    },
+    {
+      "question_id": "qst_0173",
+      "question_type": "basic",
+      "unanswerable": false,
+      "top_score": 4.186594486236572
+    },
+    {
+      "question_id": "qst_0181",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": -0.4063401222229004
+    },
+    {
+      "question_id": "qst_0184",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": 0.2380712479352951
+    },
+    {
+      "question_id": "qst_0186",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": -1.5756372213363647
+    },
+    {
+      "question_id": "qst_0191",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": -4.90847110748291
+    },
+    {
+      "question_id": "qst_0200",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": -3.8527491092681885
+    },
+    {
+      "question_id": "qst_0209",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": -0.7214368581771851
+    },
+    {
+      "question_id": "qst_0213",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": -4.057795524597168
+    },
+    {
+      "question_id": "qst_0220",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": 0.8166228532791138
+    },
+    {
+      "question_id": "qst_0222",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": 0.18055330216884613
+    },
+    {
+      "question_id": "qst_0224",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": -1.0506409406661987
+    },
+    {
+      "question_id": "qst_0234",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": -0.583745002746582
+    },
+    {
+      "question_id": "qst_0244",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": 1.5614391565322876
+    },
+    {
+      "question_id": "qst_0246",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": -2.0828769207000732
+    },
+    {
+      "question_id": "qst_0249",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": -5.781106948852539
+    },
+    {
+      "question_id": "qst_0253",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": 0.17471608519554138
+    },
+    {
+      "question_id": "qst_0255",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": -3.6461896896362305
+    },
+    {
+      "question_id": "qst_0256",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": -0.7068932056427002
+    },
+    {
+      "question_id": "qst_0266",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": 2.5826380252838135
+    },
+    {
+      "question_id": "qst_0269",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": -2.252960205078125
+    },
+    {
+      "question_id": "qst_0279",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": 0.772939920425415
+    },
+    {
+      "question_id": "qst_0282",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": -1.0186214447021484
+    },
+    {
+      "question_id": "qst_0284",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": -2.027007818222046
+    },
+    {
+      "question_id": "qst_0295",
+      "question_type": "semantic",
+      "unanswerable": false,
+      "top_score": 0.3454023003578186
+    },
+    {
+      "question_id": "qst_0306",
+      "question_type": "intra_document_reasoning",
+      "unanswerable": false,
+      "top_score": 5.442814826965332
+    },
+    {
+      "question_id": "qst_0307",
+      "question_type": "intra_document_reasoning",
+      "unanswerable": false,
+      "top_score": 3.6138577461242676
+    },
+    {
+      "question_id": "qst_0315",
+      "question_type": "intra_document_reasoning",
+      "unanswerable": false,
+      "top_score": 2.4554357528686523
+    },
+    {
+      "question_id": "qst_0318",
+      "question_type": "intra_document_reasoning",
+      "unanswerable": false,
+      "top_score": 5.4397077560424805
+    },
+    {
+      "question_id": "qst_0319",
+      "question_type": "intra_document_reasoning",
+      "unanswerable": false,
+      "top_score": 6.572958946228027
+    },
+    {
+      "question_id": "qst_0325",
+      "question_type": "intra_document_reasoning",
+      "unanswerable": false,
+      "top_score": 4.349613189697266
+    },
+    {
+      "question_id": "qst_0340",
+      "question_type": "intra_document_reasoning",
+      "unanswerable": false,
+      "top_score": 5.922449588775635
+    },
+    {
+      "question_id": "qst_0351",
+      "question_type": "project_related",
+      "unanswerable": false,
+      "top_score": 2.022494316101074
+    },
+    {
+      "question_id": "qst_0354",
+      "question_type": "project_related",
+      "unanswerable": false,
+      "top_score": 2.505575180053711
+    },
+    {
+      "question_id": "qst_0358",
+      "question_type": "project_related",
+      "unanswerable": false,
+      "top_score": 2.081505537033081
+    },
+    {
+      "question_id": "qst_0363",
+      "question_type": "project_related",
+      "unanswerable": false,
+      "top_score": 5.872653007507324
+    },
+    {
+      "question_id": "qst_0364",
+      "question_type": "project_related",
+      "unanswerable": false,
+      "top_score": 6.59794807434082
+    },
+    {
+      "question_id": "qst_0370",
+      "question_type": "project_related",
+      "unanswerable": false,
+      "top_score": 3.5366647243499756
+    },
+    {
+      "question_id": "qst_0379",
+      "question_type": "project_related",
+      "unanswerable": false,
+      "top_score": 4.5566840171813965
+    },
+    {
+      "question_id": "qst_0383",
+      "question_type": "constrained",
+      "unanswerable": false,
+      "top_score": 3.494412899017334
+    },
+    {
+      "question_id": "qst_0401",
+      "question_type": "constrained",
+      "unanswerable": false,
+      "top_score": 6.542497634887695
+    },
+    {
+      "question_id": "qst_0402",
+      "question_type": "constrained",
+      "unanswerable": false,
+      "top_score": 4.655755996704102
+    },
+    {
+      "question_id": "qst_0403",
+      "question_type": "constrained",
+      "unanswerable": false,
+      "top_score": 2.7456133365631104
+    },
+    {
+      "question_id": "qst_0410",
+      "question_type": "constrained",
+      "unanswerable": false,
+      "top_score": 3.6534206867218018
+    },
+    {
+      "question_id": "qst_0416",
+      "question_type": "conflicting_info",
+      "unanswerable": false,
+      "top_score": 5.874327659606934
+    },
+    {
+      "question_id": "qst_0418",
+      "question_type": "conflicting_info",
+      "unanswerable": false,
+      "top_score": 3.75087833404541
+    },
+    {
+      "question_id": "qst_0428",
+      "question_type": "conflicting_info",
+      "unanswerable": false,
+      "top_score": 3.4318394660949707
+    },
+    {
+      "question_id": "qst_0430",
+      "question_type": "conflicting_info",
+      "unanswerable": false,
+      "top_score": 5.756778717041016
+    },
+    {
+      "question_id": "qst_0436",
+      "question_type": "completeness",
+      "unanswerable": false,
+      "top_score": 5.532032489776611
+    },
+    {
+      "question_id": "qst_0439",
+      "question_type": "completeness",
+      "unanswerable": false,
+      "top_score": 2.444395065307617
+    },
+    {
+      "question_id": "qst_0443",
+      "question_type": "completeness",
+      "unanswerable": false,
+      "top_score": 2.444742441177368
+    },
+    {
+      "question_id": "qst_0445",
+      "question_type": "completeness",
+      "unanswerable": false,
+      "top_score": 4.673707962036133
+    },
+    {
+      "question_id": "qst_0452",
+      "question_type": "miscellaneous",
+      "unanswerable": false,
+      "top_score": 3.544891595840454
+    },
+    {
+      "question_id": "qst_0458",
+      "question_type": "miscellaneous",
+      "unanswerable": false,
+      "top_score": 4.554872989654541
+    },
+    {
+      "question_id": "qst_0461",
+      "question_type": "miscellaneous",
+      "unanswerable": false,
+      "top_score": 1.0017790794372559
+    },
+    {
+      "question_id": "qst_0468",
+      "question_type": "miscellaneous",
+      "unanswerable": false,
+      "top_score": -0.22933034598827362
+    },
+    {
+      "question_id": "qst_0471",
+      "question_type": "high_level",
+      "unanswerable": false,
+      "top_score": 0.5317063331604004
+    },
+    {
+      "question_id": "qst_0474",
+      "question_type": "high_level",
+      "unanswerable": false,
+      "top_score": 0.7166520357131958
+    },
+    {
+      "question_id": "qst_0481",
+      "question_type": "info_not_found",
+      "unanswerable": true,
+      "top_score": -3.676114797592163
+    },
+    {
+      "question_id": "qst_0482",
+      "question_type": "info_not_found",
+      "unanswerable": true,
+      "top_score": -0.10135386884212494
+    },
+    {
+      "question_id": "qst_0483",
+      "question_type": "info_not_found",
+      "unanswerable": true,
+      "top_score": -7.797693729400635
+    },
+    {
+      "question_id": "qst_0484",
+      "question_type": "info_not_found",
+      "unanswerable": true,
+      "top_score": -1.5889915227890015
+    },
+    {
+      "question_id": "qst_0488",
+      "question_type": "info_not_found",
+      "unanswerable": true,
+      "top_score": -2.537348508834839
+    },
+    {
+      "question_id": "qst_0489",
+      "question_type": "info_not_found",
+      "unanswerable": true,
+      "top_score": -1.542385220527649
+    },
+    {
+      "question_id": "qst_0491",
+      "question_type": "info_not_found",
+      "unanswerable": true,
+      "top_score": -1.1726181507110596
+    },
+    {
+      "question_id": "qst_0492",
+      "question_type": "info_not_found",
+      "unanswerable": true,
+      "top_score": -3.3536620140075684
+    },
+    {
+      "question_id": "qst_0494",
+      "question_type": "info_not_found",
+      "unanswerable": true,
+      "top_score": 0.41586339473724365
+    },
+    {
+      "question_id": "qst_0495",
+      "question_type": "info_not_found",
+      "unanswerable": true,
+      "top_score": -6.843944549560547
+    },
+    {
+      "question_id": "qst_0497",
+      "question_type": "info_not_found",
+      "unanswerable": true,
+      "top_score": -3.9774389266967773
+    },
+    {
+      "question_id": "qst_0498",
+      "question_type": "info_not_found",
+      "unanswerable": true,
+      "top_score": -0.2152339518070221
+    }
+  ]
+}

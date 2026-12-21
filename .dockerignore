@@ -1,0 +1,9 @@
+# Keep the build context small: the image needs only src/ and requirements.txt.
+.venv/
+data/
+notebooks/
+docs/
+scripts/
+**/__pycache__/
+.env
+*.md

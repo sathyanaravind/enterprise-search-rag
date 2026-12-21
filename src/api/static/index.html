@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- A single-file demo UI for POST /v1/search. No build step and no JS framework on
+     purpose: the point is to show the RAG system, not a front-end stack. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise Search RAG</title>
+<style>
+  :root { --fg:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea; --accent:#0a66c2; --warn:#b25000; --bg:#fafafa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  form { display:flex; gap:8px; }
+  input[type=text] { flex:1; padding:12px 14px; font-size:15px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  button { padding:0 18px; font-size:15px; border:0; border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .filters { margin:10px 0 0; color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; gap:4px 12px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-top:18px; }
+  .answer { white-space: pre-wrap; }
+  .refused { border-color: var(--warn); }
+  .refused .label { color: var(--warn); }
+  .label { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 8px; }
+  .doc { padding:10px 0; border-top:1px solid var(--line); }
+  .doc:first-of-type { border-top:0; }
+  .doc .meta { font-size:12px; color:var(--muted); }
+  .doc .title { font-weight:600; }
+  .cited { color: var(--accent); font-weight:600; font-size:12px; }
+  .snippet { font-size:13px; color:#3a3a3c; margin-top:4px; }
+  .timings { font-size:12px; color:var(--muted); margin-top:12px; }
+  .error { color:#c00; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Enterprise Search RAG</h1>
+  <p class="sub">Hybrid search (dense + BM25) &rarr; cross-encoder rerank &rarr; refusal gate &rarr; local LLM answer with citations.
+    Every component is open source and runs on this machine.</p>
+
+  <form id="f">
+    <input id="q" type="text" placeholder="Ask about the company's docs, tickets, chats..." autocomplete="off" required>
+    <button id="go" type="submit">Search</button>
+  </form>
+  <div class="filters" id="filters"></div>
+
+  <div id="out"></div>
+</main>
+
+<script>
+// Source types in EnterpriseRAG-Bench. Ticking none means "search everything".
+const SOURCES = ["confluence","jira","slack","gmail","google_drive","github","linear","hubspot","fireflies"];
+const filters = document.getElementById("filters");
+filters.innerHTML = "Only search: " + SOURCES.map(s =>
+  `<label><input type="checkbox" value="${s}"> ${s}</label>`).join("");
+
+// Escape everything we put into innerHTML: answers and snippets are model/data text.
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.getElementById("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const go = document.getElementById("go"), out = document.getElementById("out");
+  const source_types = [...filters.querySelectorAll("input:checked")].map(i => i.value);
+  go.disabled = true;
+  out.innerHTML = `<div class="card"><p class="label">Working</p>Retrieving, reranking and asking the local LLM - this can take up to a minute on a laptop...</div>`;
+  try {
+    const r = await fetch("/v1/search", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question: document.getElementById("q").value,
+                            source_types: source_types.length ? source_types : null}),
+    });
+    if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
+    const d = await r.json();
+    const cited = new Set(d.cited_doc_ids);
+    const t = d.timings_ms;
+    out.innerHTML = `
+      <div class="card ${d.refused ? "refused" : ""}">
+        <p class="label">${d.refused ? "Not found - refused instead of guessing" : "Answer"}</p>
+        <div class="answer">${esc(d.answer)}</div>
+        <div class="timings">retrieve ${t.retrieve ?? "-"} ms &middot; rerank ${t.rerank ?? "-"} ms &middot;
+          generate ${t.generate ?? "-"} ms &middot; total ${t.request_total} ms &middot;
+          top rerank score ${d.top_rerank_score ?? "-"}</div>
+      </div>
+      <div class="card">
+        <p class="label">Sources the answer was grounded in (${d.documents.length})</p>
+        ${d.documents.map(doc => `
+          <div class="doc">
+            <div class="meta">${esc(doc.source_type)} &middot; ${esc(doc.doc_id)} &middot; score ${doc.rerank_score}
+              ${cited.has(doc.doc_id) ? '<span class="cited">&middot; CITED</span>' : ""}</div>
+            <div class="title">${esc(doc.title)}</div>
+            <div class="snippet">${esc(doc.snippet)}...</div>
+          </div>`).join("")}
+      </div>`;
+  } catch (err) {
+    out.innerHTML = `<div class="card error">Request failed: ${esc(err.message)}</div>`;
+  } finally {
+    go.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
